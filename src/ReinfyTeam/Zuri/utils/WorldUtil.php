@@ -152,13 +152,7 @@ final class WorldUtil {
 	}
 
 	public static function isBouncingSlime(bool $onSlime, float $dy, bool $sneaking) : bool {
-		// Positive dy means rising; negative dy means falling.
-		$wasFalling = $dy < -0.02;
-		$isRising = $dy > 0.02;
-
-		$directionReversed = $wasFalling && $isRising;
-		return !$sneaking
-			&& $directionReversed
-			&& $onSlime;
+		// Positive dy means rising; players bounce off slime when not sneaking.
+		return !$sneaking && $onSlime && $dy > 0.02;
 	}
 }
